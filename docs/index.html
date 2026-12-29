@@ -249,29 +249,29 @@
         <header>
             <h1>ArXiv Papers with Open Source Code</h1>
             <p class="subtitle">Information Retrieval & Database Research Papers</p>
-            <p class="last-update">Last updated: 2026-12-28 05:15 UTC</p>
+            <p class="last-update">Last updated: 2026-12-29 06:22 UTC</p>
         </header>
         
         
     <div class="statistics">
         <div class="stat-card">
-            <h3>1341</h3>
+            <h3>1346</h3>
             <p>Total Papers</p>
         </div>
         <div class="stat-card">
-            <h3>1309</h3>
+            <h3>1314</h3>
             <p>With GitHub</p>
         </div>
         <div class="stat-card">
-            <h3>19</h3>
+            <h3>14</h3>
             <p>Last 7 Days</p>
         </div>
         <div class="stat-card">
-            <h3>1043</h3>
+            <h3>1045</h3>
             <p>Information Retrieval</p>
         </div>
         <div class="stat-card">
-            <h3>298</h3>
+            <h3>301</h3>
             <p>Databases</p>
         </div>
     </div>
@@ -290,6 +290,54 @@
         
         <div class="papers-grid" id="papersGrid">
             
+    <div class="paper-card" data-category="information_retrieval" data-date="2026-12-27">
+        <h3 class="paper-title">Auditing RAG and Agent-Memory Evaluations with Measured Error Rates</h3>
+        <div class="paper-meta">
+            <span class="authors">Jason McInerney</span>
+            <span class="date">2026-12-27</span>
+            <span class="category information_retrieval">Information Retrieval</span>
+        </div>
+        <p class="abstract">The accuracy reported for a retrieval-augmented generation or agent-memory system can mislead when its questions are answerable without retrieval, when its judge or answer key grades incorrectly, or when the comparison gives competing systems different token budgets. ProvGauge is an open-source audi...</p>
+        <div class="paper-links">
+            <a href="http://arxiv.org/abs/2612.43880v1" target="_blank" class="arxiv-link">ArXiv</a>
+            <a href="https://arxiv.org/pdf/2612.43880v1" target="_blank" class="pdf-link">PDF</a>
+            <a href="https://github.com/ProvSight/ProvGauge" target="_blank" class="code-link github">GitHub</a>
+        </div>
+    </div>
+    
+
+    <div class="paper-card" data-category="information_retrieval" data-date="2026-12-27">
+        <h3 class="paper-title">Mitigating Reward Hacking in LLM-based Recommendation: A Preference Optimization Approach</h3>
+        <div class="paper-meta">
+            <span class="authors">Heyu Chen, Junkang Wu, Guoqing Hu, Kexin Huang, Xiang Wang, Jiancan Wu</span>
+            <span class="date">2026-12-27</span>
+            <span class="category information_retrieval">Information Retrieval</span>
+        </div>
+        <p class="abstract">Post-training adaptation has become the central paradigm for leveraging large language models (LLMs) in recommendation. While recent preference optimization methods, such as Direct Preference Optimization (DPO), enhance pairwise preference discrimination, they remain vulnerable to reward hacking: mo...</p>
+        <div class="paper-links">
+            <a href="http://arxiv.org/abs/2612.43339v1" target="_blank" class="arxiv-link">ArXiv</a>
+            <a href="https://arxiv.org/pdf/2612.43339v1" target="_blank" class="pdf-link">PDF</a>
+            <a href="https://github.com/heyucchen/sirius" target="_blank" class="code-link github">GitHub</a>
+        </div>
+    </div>
+    
+
+    <div class="paper-card" data-category="databases" data-date="2026-12-25">
+        <h3 class="paper-title">Dynamic-OEH: Tag-Maintained Euler-Tour Monoid Trees and Laminar-Quotient Disjoint Decomposition for Churn-Resilient Hierarchy and Dense-DAG Roll-Ups</h3>
+        <div class="paper-meta">
+            <span class="authors">Sandeep Kunkunuru, Madhulatha Mandarapu</span>
+            <span class="date">2026-12-25</span>
+            <span class="category databases">Databases</span>
+        </div>
+        <p class="abstract">Analytical and graph queries combine transitive subsumption ($x \sqsubseteq y$) with commutative monoid roll-ups ($SUM$, $COUNT$, $MIN$, $MAX$) across taxonomies, geographies, patent schemes, and biomedical ontologies. Static Euler intervals answer tree subsumption in $O(1)$ and roll-ups in $O(\log ...</p>
+        <div class="paper-links">
+            <a href="http://arxiv.org/abs/2612.41868v1" target="_blank" class="arxiv-link">ArXiv</a>
+            <a href="https://arxiv.org/pdf/2612.41868v1" target="_blank" class="pdf-link">PDF</a>
+            <a href="https://github.com/samyama-ai/samyama-graph" target="_blank" class="code-link github">GitHub</a>
+        </div>
+    </div>
+    
+
     <div class="paper-card" data-category="databases" data-date="2026-12-24">
         <h3 class="paper-title">Exact sound edge filtering of directly-follows graphs for process mining: heuristic gaps and the budget-frequency frontier</h3>
         <div class="paper-meta">
@@ -365,6 +413,22 @@
         <div class="paper-links">
             <a href="http://arxiv.org/abs/2612.38209v1" target="_blank" class="arxiv-link">ArXiv</a>
             <a href="https://arxiv.org/pdf/2612.38209v1" target="_blank" class="pdf-link">PDF</a>
+            <a href="https://github.com/kilianhuang/intentguard" target="_blank" class="code-link github">GitHub</a>
+        </div>
+    </div>
+    
+
+    <div class="paper-card" data-category="databases" data-date="2026-12-23">
+        <h3 class="paper-title">IntentGuard: SQL Recovery When the Initial Query Is Wrong</h3>
+        <div class="paper-meta">
+            <span class="authors">Jiaheng Huang, Dingfeng Wang, Huck Boon Soon</span>
+            <span class="date">2026-12-23</span>
+            <span class="category databases">Databases</span>
+        </div>
+        <p class="abstract">When SQL synthesized from natural language times out, preserving equivalence to the failed query can silently reproduce temporal-boundary or join-fanout errors. We present IntentGuard, a pre-execution verifier that compiles a compact structural contract from the user's question and schema DDL, then ...</p>
+        <div class="paper-links">
+            <a href="http://arxiv.org/abs/2612.38209v2" target="_blank" class="arxiv-link">ArXiv</a>
+            <a href="https://arxiv.org/pdf/2612.38209v2" target="_blank" class="pdf-link">PDF</a>
             <a href="https://github.com/kilianhuang/intentguard" target="_blank" class="code-link github">GitHub</a>
         </div>
     </div>
@@ -669,6 +733,22 @@
         <div class="paper-links">
             <a href="http://arxiv.org/abs/2612.31738v1" target="_blank" class="arxiv-link">ArXiv</a>
             <a href="https://arxiv.org/pdf/2612.31738v1" target="_blank" class="pdf-link">PDF</a>
+            <a href="https://github.com/ratschlab/pricu" target="_blank" class="code-link github">GitHub</a> <a href="https://github.com/ratschlab/pricu-paper" target="_blank" class="code-link github">GitHub</a>
+        </div>
+    </div>
+    
+
+    <div class="paper-card" data-category="databases" data-date="2026-12-18">
+        <h3 class="paper-title">pricu: a Python interface to harmonized intensive care data</h3>
+        <div class="paper-meta">
+            <span class="authors">Manuel Burger, Gunnar Rätsch</span>
+            <span class="date">2026-12-18</span>
+            <span class="category databases">Databases</span>
+        </div>
+        <p class="abstract">pricu is an independent Python implementation of the concept engine of the R package ricu on the Polars data frame library. It ports the concept definitions of ricu and extends them from 121 to 208 harmonized clinical concepts for six intensive care unit databases and three openly available demo dat...</p>
+        <div class="paper-links">
+            <a href="http://arxiv.org/abs/2612.31738v2" target="_blank" class="arxiv-link">ArXiv</a>
+            <a href="https://arxiv.org/pdf/2612.31738v2" target="_blank" class="pdf-link">PDF</a>
             <a href="https://github.com/ratschlab/pricu" target="_blank" class="code-link github">GitHub</a> <a href="https://github.com/ratschlab/pricu-paper" target="_blank" class="code-link github">GitHub</a>
         </div>
     </div>

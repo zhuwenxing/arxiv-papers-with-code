@@ -1,0 +1,421 @@
+[
+  {
+    "title": "Auditing RAG and Agent-Memory Evaluations with Measured Error Rates",
+    "authors": "Jason McInerney",
+    "published": "2026-12-27",
+    "arxiv_id": "2612.43880v1",
+    "url": "http://arxiv.org/abs/2612.43880v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.43880v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.CL",
+    "abstract": "The accuracy reported for a retrieval-augmented generation or agent-memory system can mislead when its questions are answerable without retrieval, when its judge or answer key grades incorrectly, or when the comparison gives competing systems different token budgets. ProvGauge is an open-source audit that tests for each of these on a team's own questions, corpus, and logs: Regime measures accuracy without documents, Grader Audit compares a panel of judges and checks the answer key, and Lift compares the system with flat retrieval at equal tokens. We measured each diagnostic's error rates on cases with known answers. For planted differences from -10 to +15 points, when Lift declared one system more accurate, it was the correct one; with 200 questions it detected a 10-point gain in 97% to 100% of replicates, and falsely found equivalence in 0.5%. The answer-key auditor flagged all 30 keys with planted errors, but half or more of its flags on real keys were false, so a person must review them. An audit of Mem0 on 400 LoCoMo questions shows how much these choices matter. At equal evidence tokens, Mem0's memories were 14 to 16 points more accurate than flat retrieval; once the baselines also received the tokens that Mem0 spent building its memory, flat retrieval was 6 to 7 points more accurate. With every question removed whose key our review or an independent audit of LoCoMo found wrong, flat retrieval still led by 5.2 points, short of significance under the majority grades. A strict judge, applied to every system alike, cut Mem0's lead by about half, and on the first 120 questions it left the comparison unresolved. Who grades can change the size of a reported difference, and which tokens count can reverse its direction. ProvGauge reports these effects with measured error rates, so a team can judge whether the added complexity of a retrieval or memory architecture improves accuracy.",
+    "code_links": [
+      "https://github.com/ProvSight/ProvGauge"
+    ],
+    "comment": "24 pages, 1 figure, 6 tables. Code: https://github.com/ProvSight/ProvGauge"
+  },
+  {
+    "title": "Mitigating Reward Hacking in LLM-based Recommendation: A Preference Optimization Approach",
+    "authors": "Heyu Chen, Junkang Wu, Guoqing Hu, Kexin Huang, Xiang Wang, Jiancan Wu",
+    "published": "2026-12-27",
+    "arxiv_id": "2612.43339v1",
+    "url": "http://arxiv.org/abs/2612.43339v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.43339v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "Post-training adaptation has become the central paradigm for leveraging large language models (LLMs) in recommendation. While recent preference optimization methods, such as Direct Preference Optimization (DPO), enhance pairwise preference discrimination, they remain vulnerable to reward hacking: models exploit imperfections in reward signals, leading to inflated training metrics without genuine recommendation gains. We analyze this issue from a gradient perspective and formalize the concept of the $\\varepsilon$-insensitive region, where pairwise updates exert little influence on the ordering between positives and unsampled negatives. Under the Bradley-Terry model, we further show that these regions can occupy a substantial fraction of the preference space, inevitably leading to misaligned rankings. To address this issue, we propose Simulated Preference Optimization for Reward-hacking mitigation using Pseudo-negatives (SIRIUS). Our framework introduces pseudo-negative samples to enrich contrastive signals and reduce the prevalence of $\\varepsilon$-insensitive regions. Extensive experiments on three public benchmarks show that SIRIUS consistently improves ranking quality and effectively mitigates reward hacking, providing both theoretical and practical insights for advancing LLM-based recommendation. Our code is available at https://github.com/heyucchen/sirius",
+    "code_links": [
+      "https://github.com/heyucchen/sirius"
+    ],
+    "comment": "22 pages. ICML 2026"
+  },
+  {
+    "title": "Quantize, Repair, Check: How Far LLM Embedders and Rerankers Can Go Below 16 Bits",
+    "authors": "Lorenz Wendlinger, Wissal Messikh, Michael Dinzinger, Florian Wahl",
+    "published": "2026-12-23",
+    "arxiv_id": "2612.39298v1",
+    "url": "http://arxiv.org/abs/2612.39298v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39298v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "Quantizing a generative language model's weights to 4 bits reduces memory to a third at little cost in accuracy. Retrieval pipelines now run LLM rerankers and embedders alongside the generator and may quantize them the same way. For sixteen such models, we ask how far they can be quantized while staying within +/-0.01 nDCG@10 of 16 bits, what repairs the loss beyond that point, and whether it can be predicted without relevance judgments. On deeply judged TREC DL pools, how far differs by model: from Q8_0 to Q3_K_M, for a median file 61% smaller. The common Q4_K_M already costs both Qwen3 rerankers 0.013, which shallow benchmarks miss. llama.cpp's importance matrix (imatrix), computed from MS MARCO text, is a free repair that removes up to nine tenths of the Q3_K_M loss; with a small low-rank adapter where needed, twelve models hold at Q3_K_M (median saving over all sixteen: 66%). Without judgments, the overlap of a quantized model's top 10 with its own 16-bit run predicts whether a level fails (AUC 0.93), also for unseen models, formats, engines and repairs (AUC 0.96, 89% right); on a new collection, its threshold must match the number of judged queries and the list depth.",
+    "code_links": [
+      "https://github.com/wendli01/p2026-retrieval-quant"
+    ],
+    "comment": "Accepted as a short paper at WSDM 2027. 5 pages, 2 figures, 2 tables. Code and results: https://github.com/wendli01/p2026-retrieval-quant"
+  },
+  {
+    "title": "From Static Compression to Query-Adaptive Representation for Efficient Visual Document Retrieval",
+    "authors": "Ao Zhou, Zechen Sun, Zhiwei Jiang, Zifeng Cheng, Haoru Chen, Qing Gu",
+    "published": "2026-12-23",
+    "arxiv_id": "2612.39255v2",
+    "url": "http://arxiv.org/abs/2612.39255v2",
+    "pdf_url": "https://arxiv.org/pdf/2612.39255v2",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "Visual document retrieval aims to efficiently identify fine-grained query-relevant evidence from long and visually rich documents. Multi-vector retrieval models are effective at localizing such evidence through fine-grained late interaction, but storing and matching hundreds of vectors per page incurs substantial memory and computation costs. Existing compression methods reduce this overhead through pruning or merging, yet the resulting page representations are typically fixed during offline indexing and reused for all future queries. This creates a fundamental mismatch between query-agnostic compression and query-dependent retrieval, since different queries may rely on different semantic aspects of the same page. We propose \\textbf{Query-Conditioned Reconstruction (QCR)}, a training-free framework that preserves compact reconstructable variation during indexing and instantiates query-specific page representations at retrieval time. QCR augments static compressed representatives with low-rank residual memory, selectively activates groups with high query-relevant reconstruction potential, and reconstructs query-conditioned vectors without accessing the original full multi-vector representation. A budgeted MaxSim-coverage objective further selects a compact set of complementary vectors for late interaction. Experiments across multiple retrieval encoders and benchmarks show that QCR better preserves Full-Index retrieval quality under aggressive compression, while improving evidence retrieval and downstream long-document question answering. Our code can be obtained from https://github.com/CquptZA/QCR",
+    "code_links": [
+      "https://github.com/CquptZA/QCR"
+    ],
+    "comment": "Update the wrong conclusion for Table 2"
+  },
+  {
+    "title": "A Parsing Benchmark's Scorer Is a Measuring Instrument: OmniParseBench",
+    "authors": "Hunter Heidenreich, Vikas Paruchuri, Paul Scemama",
+    "published": "2026-12-22",
+    "arxiv_id": "2612.37952v1",
+    "url": "http://arxiv.org/abs/2612.37952v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37952v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.CV",
+    "abstract": "Public document-parsing benchmarks disagree: two of them order a pair of parsers the same way 58% of the time on average, and they differ in how they score outputs. Edit distance can charge more for rewriting a correct table from HTML to Markdown than for a wrong price, model judges change between versions, and reference answers contain errors as large as the gaps between systems. We treat the scorer as a measuring instrument whose behavior should be specified and tested. OmniParseBench (OPB v1.1) grades parsers with 57,697 pass/fail tests on 4,532 pages in 100 languages, across text, tables and layout; each test checks one claim under a declared matching rule and records where its answer came from. The scorer contains no model: content that renders alike reads alike, and numbers are never edited. Metamorphic relations, checked on generated inputs and on a sample of the released tests, cover rewrites the scorer must ignore and errors it must catch. Among the 54 systems with a headline score, 13 of 53 gaps between adjacent systems are statistically resolved (Holm-corrected).",
+    "code_links": [
+      "https://github.com/datalab-to/omni_parse_bench"
+    ],
+    "comment": "42 pages. Code: https://github.com/datalab-to/omni_parse_bench ; data: https://huggingface.co/datasets/datalab-to/omni_parse_bench"
+  },
+  {
+    "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+    "authors": "Dongxu Yang, Yuyu Luo, Youmin Chen, Ying Zhao, Xiaojian Liao",
+    "published": "2026-12-22",
+    "arxiv_id": "2612.37124v1",
+    "url": "http://arxiv.org/abs/2612.37124v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37124v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.CL",
+    "abstract": "Agentic retrieval-augmented generation (RAG) often assigns retrieval, reranking, and search planning to separate models. We ask how far these stages can specialize through their inputs and computational depth while sharing one set of weights. In multi-hop search, the agent's current query often names the entity that connects a passage to the original question. On identical candidate sets from later hops in MuSiQue, a 12-layer reranker given both the question and the query outperforms a 32-layer reranker given the question alone (54.0% vs. 50.0% recall@10 on previously uncited evidence). Masking that entity drops the 12-layer score to 43.5%. A shallow filter lets us rescore just 20 of 100 passages at full depth, cutting reranking time by 26% at similar final recall. We test parameter sharing in MAG, which uses the first four layers of one 4B model for retrieval, twelve for filtering, and all 32 for rescoring and planning. MAG achieves 94.85% final recall@10 on MuSiQue. Training separate task adapters improves test recall by 0.7 percentage points but raises peak GPU memory from 13.7 to 20.9 GB when the adapters are merged for inference.",
+    "code_links": [
+      "https://github.com/deeplethe/mag"
+    ],
+    "comment": "19 pages, 6 figures. Model: https://huggingface.co/DeepLethe/MAG-4B; code: https://github.com/deeplethe/mag"
+  },
+  {
+    "title": "B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems",
+    "authors": "Francesca Stefano, Francesco Zanichelli, Dietmar Jannach",
+    "published": "2026-12-22",
+    "arxiv_id": "2612.36801v1",
+    "url": "http://arxiv.org/abs/2612.36801v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36801v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "Recommender systems (RS) research is dominated almost entirely by Business-to-Consumer (B2C) benchmarks, such as e-commerce and media streaming, partly because of the wide availability of public datasets in these domains. The Business-to-Business (B2B) domain remains comparatively unexplored, largely because inter-and intra-company transactional data are highly proprietary and no comparable public datasets exist. To support the development of RS tailored to the B2B setting, we introduce B2B-Parts-Rec, the first publicly available large-scale dataset of real-world B2B industrial procurement transactions, comprising 24,512 orders with 285,919 order lines collected over six years from a global network of industrial companies operating in the food and beverage manufacturing sector. After a rigorous anonymization process, we release an analysis pipeline that characterizes the domain's distinctive statistical properties, including a strong popularity skew, marked seasonality, and a pronounced dominance of repeat purchases over item discovery. Furthermore, we provide a reproducible evaluation framework for sequential recommendation models, including a repeat-aware baseline, considering two complementary evaluation protocols. To demonstrate that our dataset indeed contains features suitable for designing novel B2B recommendation models, we conduct experiments with a two-stage hybrid re-ranking approach, FASER (Feature-Augmented Sequential Ranking). FASER combines SASRec with LightGBM and serves as a proof of concept showing that explicitly encoding B2B-specific contextual features, such as machine compatibility and purchase recency, can lead to marked performance gains over existing sequential baselines. All code is publicly available at https://github.com/Infraste03/B2B-Parts-Rec, and the dataset is archived on Zenodo at https://zenodo.org/records/19492687.",
+    "code_links": [
+      "https://github.com/Infraste03/B2B-Parts-Rec"
+    ],
+    "comment": "12 pages. Accepted at the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2027), Datasets and Benchmarks Track"
+  },
+  {
+    "title": "BandRank: Interval-Anchored ListMLE for Threshold-Transferable Pointwise Reranking",
+    "authors": "Yixin Qin, Shi-Zhe Chen, Zhiqi Yu, Siyuan Cheng, Jinwen Luo, Zheng Wei",
+    "published": "2026-12-22",
+    "arxiv_id": "2612.36574v1",
+    "url": "http://arxiv.org/abs/2612.36574v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36574v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.AI",
+    "abstract": "Pointwise neural rerankers are widely deployed for their O(N) inference efficiency, yet learning them effectively involves balancing within-query discrimination against cross-query score consistency. Hard pointwise targets discard distinctions between relevance grades, whereas listwise ranking objectives are shift-invariant and lack an absolute anchor, leading to cross-query scale drift that degrades global thresholding. We propose BandRank, an interval-anchored ListMLE training framework. BandRank couples ListMLE with a smooth two-sided softplus penalty defined over query-shared score bands, encouraging predictions to remain within grade-specific intervals while ListMLE governs the relative ordering. To evaluate cross-query score reliability, we examine threshold transfer using transferred balanced accuracy (tr.BA) under frozen validation cuts. On the MultiVENT 2.0 video benchmark, BandRank improves on the previous state of the art by 7.6 points in nDCG@5 and 5.1 points in Recall@5, while improving lower-boundary tr.,BA over a controlled pointwise BCE baseline by 2.1 points on verified judged negatives (70.4% vs. 68.3%) and by 6.1 points in full-pool candidate filtering under an unjudged-as-negative proxy (85.6% vs. 79.5%). Furthermore, BandRank transfers thresholds stably even under calibration-data scarcity, and the same objective and band layout carry over to visual document (MMDocIR) and text passage (TREC DL) reranking. Code is available at https://github.com/qyx1121/BandRank",
+    "code_links": [
+      "https://github.com/qyx1121/BandRank"
+    ],
+    "comment": "Accepted to ICLR 2027"
+  },
+  {
+    "title": "lit-acquisition: An Open Multi-source Multilingual Biomedical Literature Acquisition System and Multi-Truth Coverage Study",
+    "authors": "Zhengshuai Yang, Changyun Li, Guihu Zhao",
+    "published": "2026-12-22",
+    "arxiv_id": "2612.36477v1",
+    "url": "http://arxiv.org/abs/2612.36477v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36477v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "Variant classification in clinical genetics (e.g., ACMG/AMP) requires assembling evidence scattered across publisher databases, preprint servers, regional archives, and non-English journals. We present lit-acquisition, an open-source pipeline unifying 18+ providers behind one acquisition interface with LLM-based cross-lingual query translation, language-aware routing, citation-graph traversal, and open-access-aware full-text retrieval. We evaluate three complementary truths on 43 clinical variants: a heuristic reference set (822 papers), a pooled 10-system expansion (1,135 papers), and 3,275 ClinVar submitter citations across 36 variants. Under a 100-candidate budget, nested ablation, and Holm-corrected tests, the pipeline raises PubMed-only set recall from 0.269 to 0.467 (+0.198, 95% CI [+0.123, +0.269], p_Holm=0.0002) on the frozen set and 0.262 to 0.447 (+0.184, p_Holm=0.0003) on the pooled expansion, driven by multi-source federation. Cross-lingual routing recovers 34 of 38 German/French papers, versus at most one for PubMed, PubTator 3.0, LitVar 2.0, and all baselines. Deconfounding and independent validation yield three lessons. Lexical ranking leads on the title-heuristic set (Recall@20 0.218 vs. 0.152, p_Holm=9.9e-4), whereas MedCPT leads on ClinVar truth (0.0232 vs. 0.0127, p_Holm=0.042). Variant-normalized LitVar 2.0 (0.097) outperforms our multilingual pipeline (0.021, p_Holm=1.5e-4), due to six-language dilution; composing English federation with LitVar 2.0 lifts ClinVar recall to 0.149 (+0.053, p_Holm=2.1e-7). The LLM relevance gate has 96.7% pass-through, while reranker-based citation gating eliminates precision dilution (p_Holm<1e-4). We release the toolkit, raw lists, and analysis scripts.",
+    "code_links": [
+      "https://github.com/lanshi17/lit-acquisition"
+    ],
+    "comment": "10 pages, 8 figures, 8 tables. Multi-truth evaluation (heuristic 822-paper set, 1,135-paper pooled expansion, and 3,275 independent ClinVar citations) with MedCPT,PubTator 3.0, and LitVar 2.0 comparisons. Code and frozen benchmark artifacts: https://github.com/lanshi17/lit-acquisition"
+  },
+  {
+    "title": "Exploiting Complementary Item Information for Generative Recommendation",
+    "authors": "Zhongjin Zhang, Cong Fu, Jiazhi Xia",
+    "published": "2026-12-21",
+    "arxiv_id": "2612.35385v1",
+    "url": "http://arxiv.org/abs/2612.35385v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35385v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "Semantic IDs (SIDs) compress continuous item representations into discrete codes for generative recommendation. However, relying solely on a single SID limits the information available for prediction in two respects: a single SID space struggles to capture diverse item relationships, and quantization obscures fine-grained item information. To address these limitations, we introduce multiple independently constructed SID views to capture different types of item relationships and dense representations to supplement information lost during quantization. Yet richer input information does not necessarily translate into better recommendation performance. We propose CVGR$^2$, a Complementary-View Generative Recommendation and Re-Ranking framework that jointly models multiple SID views through interleaved temporal-view interaction while retaining independent prediction spaces and incorporating dense refinement. Its reranker further exploits multi-view predictions by combining generation evidence with directly learned item-level relevance. In both generation and re-ranking, we observe that joint training may favor readily exploitable signals, limiting the utilization of other complementary pathways. To mitigate this issue, we introduce Learn-Before-Fuse (LBF), a training strategy that first establishes complementary predictive capabilities before introducing more readily exploitable signals for refinement. Extensive controlled experiments demonstrate the benefits of multi-view modeling, dense refinement, history-aware re-ranking, and LBF. Across ten public datasets, CVGR$^2$ improves mean Recall@10 by 23.06% over the strongest baseline.",
+    "code_links": [
+      "https://github.com/FuCongResearchSquad/CVGR2"
+    ],
+    "comment": "17 pages, 2 figures, 18 tables. Code is available at https://github.com/FuCongResearchSquad/CVGR2"
+  },
+  {
+    "title": "From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation",
+    "authors": "Kaifeng Guo, Yu Rong, Yukang Liang, Jingtong Gao, Wenlin Zhang, Xialong Liu, Peng Jiang, Qingpeng Cai, Xiangyu Zhao",
+    "published": "2026-12-21",
+    "arxiv_id": "2612.35210v1",
+    "url": "http://arxiv.org/abs/2612.35210v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35210v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "Optimizing long-term user engagement poses a fundamental credit assignment problem in generative recommendation. Generative recommenders make decisions one token at a time, yet the effects of these decisions unfold over an entire session. Assigning the same credit to every token can therefore reinforce poor decisions on a successful page and penalize useful decisions on a page that performs poorly overall. To this end, we propose Session-to-Token Policy Optimization (S2T-PO), a post-training framework that connects session-level feedback to individual token decisions. Specifically, S2T-PO traces how each token in an item's semantic identifier (SID) contributes to the estimated long-term value of a page. This pathwise credit assignment allows the model to reinforce useful decisions even on less preferred pages while preserving the overall advantage of each page. Compared with the strongest baseline in each setting, S2T-PO improves Total Reward by 2.38%-3.94% on three KuaiSim benchmarks and Exit Page by 1.69%-3.46% on two Agent4Rec benchmarks. In a seven-day A/B test at Kuaishou, Advertiser Value rose by 2.56% for ads in mini-games and 9.36% for ads in the novel reader. Since September 2026, S2T-PO has been fully deployed across multiple advertising scenarios at Kuaishou, serving over 300 million ad retrieval requests per day on advertising inventory with daily ad spend exceeding RMB 10 million.",
+    "code_links": [],
+    "comment": "Accepted at KDD 2027. 12 pages, 4 figures. Code is available at https://doi.org/10.5281/zenodo.25488510"
+  },
+  {
+    "title": "Rashomon Recall: What Makes a Memory System Win, Architecture or Benchmark?",
+    "authors": "Deepesh Sonar",
+    "published": "2026-12-21",
+    "arxiv_id": "2612.34986v1",
+    "url": "http://arxiv.org/abs/2612.34986v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.34986v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.AI",
+    "abstract": "The same conversational memory, unchanged, wins on one benchmark and loses on another. With a 2,000-token memory, plain vector search with dates is 11.1 points ahead of ICE, a memory we built, on LongMemEval, and ICE is 17.4 points ahead on six people's real chat histories; counting only the evidence each memory puts in the prompt, with no answering model and no judge, the sign flips the same way. We ask what makes a memory system win, its architecture or the benchmark, by taking one memory apart and one test apart: ICE has a switch for every part, and LSREP replays a conversation through a memory and asks each question again as the history grows, against keys that change when a fact does. Across 19 histories, three public benchmarks, five memories and two answering-and-judging set-ups, in a pre-registered study with every revision dated, we find that (i) the sign is set mostly by whose words a question asks about: on the user's words ICE and vector search cannot be told apart, on the assistant's ICE leads by 18.5 accuracy points, because a search over single messages finds the short question and not the long reply, and tests differ widely in how often they ask about replies; (ii) who wins depends on the test, and the order of other memories moves too; (iii) on long real chats at a 2,000-token budget one part carries ICE's lead, a reranker, and nothing ICE adds beyond two searches and a reranker was shown to change accuracy; and (iv) a wrong answer has three causes, not found, not kept, or misread, which one score adds up. We release the harness, the synthetic suite and the means to rebuild the six public histories.",
+    "code_links": [
+      "https://github.com/Deepnar/ice"
+    ],
+    "comment": "80 pages: 12 main, 6 statements and references, 62 appendix. Code, synthetic suite and harness: https://github.com/Deepnar/ice"
+  },
+  {
+    "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+    "authors": "Seonho An, Min-Soo Kim",
+    "published": "2026-12-21",
+    "arxiv_id": "2612.34253v1",
+    "url": "http://arxiv.org/abs/2612.34253v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.34253v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.AI",
+    "abstract": "Long-horizon LLM agents increasingly rely on external memory, yet scope-complete queries remain challenging because omitting evidence within a query-defined scope can change the valid answer. Existing approaches face a coverage--cost trade-off: full-scan retrieval avoids candidate omission but must repeatedly scan the entire interaction history, whereas cascading retrieval reduces cost but risks irreversibly excluding relevant evidence. Iterative retrieval also cannot reliably detect omissions when the retrieved context provides no indication that relevant evidence is missing. We introduce RepeatMem, an attachable retrieval module that materializes reusable, query-independent key-to-session access paths as sessions arrive. At inference time, RepeatMem generates a Boolean selection program based on the given query, derives scope conditions, expands candidates from constituent posting lists, and ranks them using logical distance and key specificity. The resulting scope-aware ranking is fused with the native agent-memory retrieval result. Experiments on three long-term memory benchmarks with three agent memory systems show that RepeatMem consistently improves retrieval accuracy and evidence coverage, as well as downstream answer quality, while remaining far more efficient than full-scan retrieval. Our code is available at this link: https://github.com/asmath472/RepeatMem.",
+    "code_links": [
+      "https://github.com/asmath472/RepeatMem"
+    ],
+    "comment": "Under review"
+  },
+  {
+    "title": "DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation",
+    "authors": "Zesheng Li, Yudian Wang, Chengchang Pan, Honggang Qi",
+    "published": "2026-12-21",
+    "arxiv_id": "2612.34193v1",
+    "url": "http://arxiv.org/abs/2612.34193v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.34193v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "A detail that varies little across product descriptions can determine what a user chooses next. Sequential recommenders that compress text embeddings before learning from behavior risk losing such details, especially for rare items with few interactions. We introduce DualSpec, which learns directed item relations before compression. A linear teacher uses the same coefficients to predict the next item and reconstruct the original language embeddings. The teacher can rank items directly, but each past item contributes a fixed score at a given position. We distill these scores into a neural student that also learns from observed choices how the influence of an item varies with its context. We test which semantic directions matter by fixing the student's initialization and varying the features available to the teacher. Restricting the teacher to the leading 128 of 3,072 principal components reduces long-tail NDCG@10 by 11.3% on Beauty and 5.4% on Toys. On both datasets, the remaining components alone outperform the leading 128 on rare targets. Across three Amazon categories, combining student and teacher scores improves NDCG@10 by 71.6% to 89.5% over the strongest baseline in each category. The student alone (DualSpec-Lite) retains 84% to 91% of these gains. On Yelp, adding teacher scores improves discovery of unseen items but lowers the ranks of repeat targets. This explains why the student achieves the highest NDCG while the combined model achieves the highest recall. Code is available at https://github.com/LIZESHENG13/DualSpec.",
+    "code_links": [
+      "https://github.com/LIZESHENG13/DualSpec"
+    ],
+    "comment": "11 pages, 6 figures, 4 tables"
+  },
+  {
+    "title": "Old Histories, New Catalogs: Diagnosing Target Reachability in Dormant Recommendation",
+    "authors": "Jiandong Ding",
+    "published": "2026-12-21",
+    "arxiv_id": "2612.34130v1",
+    "url": "http://arxiv.org/abs/2612.34130v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.34130v1",
+    "category": "information_retrieval",
+    "primary_category": "cs.IR",
+    "abstract": "Can reweighting similarity and popularity recover missed purchases after a long absence? We compare each purchased item with the full catalog on centroid similarity, density similarity, and popularity. If ten items dominate it, no strictly increasing fusion of these signals can rank it in the top ten. We call such targets blocked and the rest reachable. For shoppers returning after at least a year, 91.91-93.80% of targets are blocked across three H&M windows with fixed catalogs and pre-return popularity counts. We then study 19,444 held-out September shoppers using completed-window statistics. Of 1,040 reachable targets missed with equal weights on all three signals, 203 enter the top ten under at least one of four alternatives. A single setting chosen on earlier windows yields fewer hits than equal fusion. Updating item representations raises Hit@10 by 0.737 percentage points for kNN-popularity and 0.209 for equal fusion. With pre-return counts, the 95% interval for the equal-fusion gain includes zero. Targets that stay reachable contribute most to the kNN gain, while newly reachable targets contribute most to the equal-fusion gain. Our test identifies misses that require more than a change of weights.",
+    "code_links": [
+      "https://github.com/jdding/old-histories-new-catalogs"
+    ],
+    "comment": "Accepted at WSDM 2027 (Short Paper). Code: https://github.com/jdding/old-histories-new-catalogs"
+  },
+  {
+    "title": "Dynamic-OEH: Tag-Maintained Euler-Tour Monoid Trees and Laminar-Quotient Disjoint Decomposition for Churn-Resilient Hierarchy and Dense-DAG Roll-Ups",
+    "authors": "Sandeep Kunkunuru, Madhulatha Mandarapu",
+    "published": "2026-12-25",
+    "arxiv_id": "2612.41868v1",
+    "url": "http://arxiv.org/abs/2612.41868v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.41868v1",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "Analytical and graph queries combine transitive subsumption ($x \\sqsubseteq y$) with commutative monoid roll-ups ($SUM$, $COUNT$, $MIN$, $MAX$) across taxonomies, geographies, patent schemes, and biomedical ontologies. Static Euler intervals answer tree subsumption in $O(1)$ and roll-ups in $O(\\log N)$ but rebuild upon any edge write and fail on multi-parent directed acyclic graphs (DAGs); conversely, $2$-hop Pruned Landmark Labeling (PLL) lacks contiguous descendant intervals for monoid aggregation, and Jagadish chain covers require $O(N w)$ space at high width $w$. We introduce two unified structures closing both gaps. First, Laminar-Quotient Disjoint Decomposition (LQ-CSR) exploits spanning-forest interval laminarity to partition every DAG vertex's descendant set into $m_y$ pairwise-disjoint tree intervals stored bottom-up in compressed sparse rows, enabling exact, subtraction-free invertible or idempotent commutative monoid roll-ups without diamond double-counting. Second, Dynamic-OEH pairs an implicit Euler-tour monoid treap with Dietz-Sleator $64$-bit order-maintenance tags, respecting the Patrascu-Demaine partial-sums lower bound with $O(1)$ two-tag subsumption under local-window leaf churn and $O(\\log N)$ arbitrary-size subtree re-parenting. Across five public posets up to $2,849,912$ vertices (NCBI Taxonomy, GeoNames, WIPO IPC 2026.01, Gene Ontology, and HPO), LQ-CSR uses $8.00$-$34.07$ B/node ($2.29\\times$-$3.94\\times$ smaller than PLL), accelerates roll-ups by $4.17\\times$-$12,918.46\\times$ over bitset-BFS with zero errors, sustains $381,309.7$ mutations/s, and accelerates $102,484$-node subtree re-parenting by $50,139.6\\times$.",
+    "code_links": [
+      "https://github.com/samyama-ai/samyama-graph"
+    ],
+    "comment": "12 pages, 2 figures, 2 tables. Reproducible Rust hierarchy and DAG monoid benchmark across NCBI Taxonomy (2.85M nodes), GeoNames, WIPO IPC 2026.01, Gene Ontology, and HPO. Code: https://github.com/samyama-ai/samyama-graph"
+  },
+  {
+    "title": "Exact sound edge filtering of directly-follows graphs for process mining: heuristic gaps and the budget-frequency frontier",
+    "authors": "Krzysztof Kluza",
+    "published": "2026-12-24",
+    "arxiv_id": "2612.40797v1",
+    "url": "http://arxiv.org/abs/2612.40797v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40797v1",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "Directly-follows graphs (DFGs) are a common first view of an event log in process-mining tools, but on real-life logs they are too dense and need filtering. Sound filtering, unlike a frequency threshold, keeps every activity on a path from start to end. Finding the sound DFG with the fewest edges is NP-hard, yet neither existing heuristics nor this objective has been evaluated with exact optima. This paper solves this problem exactly with a mixed-integer linear program and introduces a fixed-budget variant defining the budget-frequency frontier. On 13 benchmark logs, every instance is solved to proven optimality, the fewest-edges variant within about a second on all but one log and in 69 s on the hardest. The smallest heuristic DFG has 6%-54% more edges than the minimum, while at equal size heuristics retain a median of 10% or 30% less frequency than optimal, depending on the heuristic. Such optima fit the log significantly better but are not systematically more precise. The fewest-edges objective is too strict, as its optimum is a single sequence on 5 logs. Frontier knees provide practical default budgets above this minimum. Optimal edge sets are often not nested, so no frequency-threshold filter is optimal at every budget.",
+    "code_links": [
+      "https://github.com/kluza/exact-dfg-filtering"
+    ],
+    "comment": "40 pages, 5 figures, 5 tables. Code and data: https://github.com/kluza/exact-dfg-filtering (v1.0.0)"
+  },
+  {
+    "title": "SIEVE: Estimate-Aware Clustering in the Query-Induced Space for Sparse Attention",
+    "authors": "Bao Nguyen, Dimitris Tsaras, Hieu Trung Nguyen, Ruifeng She, Xiaojin Fu, Mingxuan Yuan",
+    "published": "2026-12-24",
+    "arxiv_id": "2612.40324v1",
+    "url": "http://arxiv.org/abs/2612.40324v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40324v1",
+    "category": "databases",
+    "primary_category": "cs.LG",
+    "abstract": "Sparse attention uses only a small part of the KV cache at each decoding step, while cluster-based indices rank and estimate groups of keys through their centroids. Existing methods cluster keys by angular similarity, even though attention depends on the inner products between keys and decoding queries. Keys that are close in angle can therefore induce very different logits, causing important keys to be diluted in both retrieval and estimation. We introduce SIEVE, which clusters keys in the score space induced by the query distribution. Its objective minimizes residual logit error under a robust query-induced metric and places additional weight on keys that are likely to become important retrieval targets. We show that this objective controls the errors of the attention estimate and the probability that important keys are not retrieved. On long-context benchmarks, SIEVE outperforms training-free sparse-attention baselines at equal budget and remains close to full attention while using only a small fraction of the KV cache. On long-reasoning benchmarks, it shows no significant difference from full attention in mean accuracy and retains more multi-sample coverage than the sparse baselines. Code is available at \\url{https://github.com/nguyenngocbaocmt02/SIEVE}.",
+    "code_links": [
+      "https://github.com/nguyenngocbaocmt02/SIEVE"
+    ],
+    "comment": "40 pages, ICLR 2027 accepted paper"
+  },
+  {
+    "title": "IntentGuard: SQL Recovery When the Initial Query Is Wrong",
+    "authors": "Jiaheng Huang, Dingfeng Wang, Huck Boon Soon",
+    "published": "2026-12-23",
+    "arxiv_id": "2612.38209v2",
+    "url": "http://arxiv.org/abs/2612.38209v2",
+    "pdf_url": "https://arxiv.org/pdf/2612.38209v2",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "When SQL synthesized from natural language times out, preserving equivalence to the failed query can silently reproduce temporal-boundary or join-fanout errors. We present IntentGuard, a pre-execution verifier that compiles a compact structural contract from the user's question and schema DDL, then symbolically screens candidate rewrites via SQL abstract syntax tree analysis before database execution (1.41 ms median, 3.88 ms P99). We formalize a checked relational fragment and prove soundness properties for precision-aware temporal normalization and bottom-up superkey and multiplicity propagation across non-recursive CTEs, subqueries, and scoped outer joins. On ContractSemantics-112, IntentGuard achieves 104/104 correct in-scope verdicts, compared with 55/104 for an unhardened outer-block checker. We evaluate seven PostgreSQL 16 cohorts covering 11.62 million distinct rows, including four prospective cohorts with a frozen verifier, a three-call LLM budget, and a 15-second recovery deadline. On natural timeouts, IntentGuard achieves 59/59 correct recoveries on GPT-4.1 and 38/42 on GPT-4.1-mini, with no silent wrong answers, outperforming prompt-only contracts (25/59 and 11/42) and an LLM contract critic (24/59 and 11/42). On held-out warehouses, it achieves 29/30 correct recoveries without fabricating answers to six ambiguous questions. Under consistent timeout conditions, symbolic screening improves accuracy from 71/96 to 86/96 (p = 0.000061) and reduces silent errors from 17 to 1. We also identify limitations from contract compiler over-abstention and physical scan latency, observing parity with prompt-only recovery (32/60) on a timestamp-free workload derived from BIRD-Dev.",
+    "code_links": [
+      "https://github.com/kilianhuang/intentguard"
+    ],
+    "comment": "10 pages, 3 figures, 9 tables. Code and experimental artifacts available at https://github.com/kilianhuang/intentguard"
+  },
+  {
+    "title": "FRESCO: Evaluating Authorization Freshness Across Independently Committing Systems in Banking and Insurance",
+    "authors": "Manjari Mettu, Sathiesh Veera, Joyjit Roy",
+    "published": "2026-12-21",
+    "arxiv_id": "2612.35541v1",
+    "url": "http://arxiv.org/abs/2612.35541v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35541v1",
+    "category": "databases",
+    "primary_category": "cs.SE",
+    "abstract": "Banking and insurance workflows often verify authorization evidence in one system and commit business effects in another. When the two systems commit independently, evidence may change after verification, so stale decisions can still reach the ledger. Withdrawn payment consents, retroactive device-assignment corrections, and late sensor readings each impose different temporal rules. Prior authorization-consistency work does not compare enforcement strategies under these conditions. This paper introduces FRESCO (Freshness Evaluation of Strategies at Commit), which evaluates synchronous reads, pushed invalidation with a freshness limit, expiring leases, and a writer-side fence. A bitemporal reference checker scores each action against the evidence known at commit and the history known after correction. A Linux testbed ran 4,860 paired trials with 583,200 offered actions under delay, reordering, partition, and clock offset. During partition, the fence completed the most actions but recorded 1.58% stale commits, against 0.31% for synchronous reads. Extending the lease budget from 50 to 200 ms raised stale commits about 4.5-fold. Reconciliation applied all 4,387 expected adjustments without error. For payment initiation, synchronous reads and pushed invalidation reduced stale commits but did not eliminate them, while retroactive domains require reconciliation regardless of strategy. Code and data are available at https://github.com/joyjitroy/FRESCO.",
+    "code_links": [
+      "https://github.com/joyjitroy/FRESCO"
+    ],
+    "comment": "Accepted at IEEE SoutheastCon 2027. 6 pages, 2 figures, 6 tables. Code and data at https://github.com/joyjitroy/FRESCO"
+  },
+  {
+    "title": "Pipette: A Self-Checking Query Language for LLM Agents -- Learned from One Page, Trained into a 4B Model",
+    "authors": "Gene Zhang",
+    "published": "2026-12-21",
+    "arxiv_id": "2612.33805v1",
+    "url": "http://arxiv.org/abs/2612.33805v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.33805v1",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "SQL was designed for people, but much of it is now written by language models, which rarely make syntax errors yet often write queries that run and return plausible wrong answers. We ask whether a query language designed for model authors can be more accurate than SQL. Pipette is a pipeline language compiled to PostgreSQL SQL: relationships come from declared foreign keys, SQL's silent defaults (ties at a limit, nulls in comparisons and sorts, window frames) become explicit policies, and data-dependent checks run in the query's snapshot before an answer is returned. Given only a 750-word reference, three Claude models (Fable 5.2, Sonnet 5.5, Haiku 5.5) wrote Pipette about as accurately as SQL on a 122-question suite of our own and on BIRD Mini-Dev, but not more accurately: against blind-audited BIRD answers, Pipette and SQL score 97.3% and 96.9% (Fable), 92.2% and 92.0% (Sonnet), and 83.1% and 84.0% (Haiku), with no statistically significant paired difference, at about 1.5 times the prompt tokens. As a by-product, two blind readers agree that 63 of the 495 BIRD Mini-Dev gold answers we kept are wrong, capping a fully correct system at about 87% against the benchmark's own gold. We then trained Qwen3.5-4B on Pipette and, on the same questions, on SQL, from a frontier teacher's verified answers. Untrained, the 4B model used Pipette poorly (38.0% on BIRD questions held out from training, against 59.0% in SQL); after compiler fixes and a second round that added repairs of its own refused programs, the two tie (66.3% and 66.5%) with no reference in the prompt. Pipette gained more from repair turns (+3.7 against +2.2 points) and was silently wrong less often on our suite (12 questions against 18), though no second-round difference is statistically significant. Code: https://github.com/genezhang/pipette",
+    "code_links": [
+      "https://github.com/genezhang/pipette"
+    ],
+    "comment": null
+  },
+  {
+    "title": "Large-scale Unified Integration and Structural Archive of Solid-State Electrolyte Databases Enabled by Retrieval-Augmented Generation (RAG)",
+    "authors": "Igor Gabriel Ito Iwakiri, Luana P. Queiroz, Rafael Bessa Loureiro, Nuno M. Delgado, Amaro G. Barreto, Erick Giovani Sperandio Nascimento, Idelfonso B. R. Nogueira",
+    "published": "2026-12-20",
+    "arxiv_id": "2612.33421v1",
+    "url": "http://arxiv.org/abs/2612.33421v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.33421v1",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "The development of solid-state electrolytes (SSEs) is increasingly driven by data-centric screening and machine-learning approaches, yet the experimental conductivity record remains difficult to reuse at scale because it is fragmented and often not machine-linkable to a specific crystal structure. Generalist databases such as the Materials Project (MP) provide curated structures and computed descriptors, but typically lack experimentally measured ionic conductivities. Conversely, specialist SSE datasets curate conductivity measurements but frequently provide only coarse or inconsistent structural descriptors (e.g. family labels, space group), leaving it ambiguous which polymorph a reported conductivity pertains to.\n  We address this bottleneck by harmonizing three open experimental SSE conductivity datasets against MP, creating a merged corpus in which each retained conductivity measurement is linked to a unique MP identifier and annotated with a tiered, transparent confidence label. The resulting dataset comprises 3106 measurements mapped onto 303 distinct MP entries. Of these, 554 entries fall into high-confidence tiers (T1-T3), while a broader set of lower-confidence matches (T4) is retained to preserve chemical coverage.\n  A statistical analysis shows that the structure-assigned subset is dominated by oxide and sulfide families central to contemporary SSE research, reproduces expected conductivity trends across structural families, and quantifies key limitations. Finally, we demonstrate a retrieval-augmented query interface combining semantic search with deterministic ranking to explore the conductivity landscape in a numerically grounded manner. Overall, we deliver a reusable, structure-anchored SSE conductivity dataset and a generalizable blueprint for converting experimentally reported properties into interoperable, machine-readable links to large-scale materials repositories.",
+    "code_links": [
+      "https://github.com/Iwakirito/sse-conductivity-pipeline"
+    ],
+    "comment": "25 pages, 13 figures, 2 tables. Data and code: https://github.com/Iwakirito/sse-conductivity-pipeline"
+  },
+  {
+    "title": "pricu: a Python interface to harmonized intensive care data",
+    "authors": "Manuel Burger, Gunnar Rätsch",
+    "published": "2026-12-18",
+    "arxiv_id": "2612.31738v2",
+    "url": "http://arxiv.org/abs/2612.31738v2",
+    "pdf_url": "https://arxiv.org/pdf/2612.31738v2",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "pricu is an independent Python implementation of the concept engine of the R package ricu on the Polars data frame library. It ports the concept definitions of ricu and extends them from 121 to 208 harmonized clinical concepts for six intensive care unit databases and three openly available demo datasets, with data import, cohort filtering, per-stay time series and event export. We validated pricu against ricu 0.6.3 on the same raw data. The validation revealed defects in ricu, which we corrected in the reference. Against the corrected reference, 1,878 of 1,882 pairs of concept and data source met the predefined agreement criteria, with the remaining differences explained. With eight threads, pricu ran 1.9 to 20 times faster.\n  pricu is written in Python (version 3.11 or later) and released under the GNU General Public License, version 3. Source code: https://github.com/ratschlab/pricu; archived release: https://doi.org/10.5281/zenodo.24970393; installation: pip install pricu; documentation: https://pricu.readthedocs.io.",
+    "code_links": [
+      "https://github.com/ratschlab/pricu",
+      "https://github.com/ratschlab/pricu-paper"
+    ],
+    "comment": "19 pages, 1 figure; supplementary material (8 tables, 4 figures) included. Version 2: text revisions, corrections in the supplement, updated comparison figures; results unchanged. Reproduction code and results: https://github.com/ratschlab/pricu-paper"
+  },
+  {
+    "title": "FlowShard: Breaking Serialization Bottlenecks in GPU Graph-Based Search",
+    "authors": "Kejing Lu, Yusuke Matsui, Yoshiharu Ishikawa, Chuan Xiao, Jianbin Qin",
+    "published": "2026-12-17",
+    "arxiv_id": "2612.28755v1",
+    "url": "http://arxiv.org/abs/2612.28755v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.28755v1",
+    "category": "databases",
+    "primary_category": "cs.DC",
+    "abstract": "GPU graph-based ANNS exposes abundant parallelism in neighbor expansion and distance computation, but its per-query search loop is often limited by stateful candidate management. Generated candidates must claim query-local visited state, and promising candidates must update an ordered frontier that controls future expansion. These two paths introduce frequent serialization bottlenecks that conventional distance-centric GPU parallelism cannot solve. We present FlowShard, a CTA-local warp-sharded candidate-flow architecture that applies flow control before visited claiming and distributes the surviving work across independent state paths owned by warp shards and lanes. FlowShard performs warp-parallel flow-control testing, balanced exact-distance evaluation, and shard-local frontier maintenance within one query CTA. Active and deferred windows turn one centralized ordered frontier into multiple short, staged insertion paths. Across eight datasets on the RTX PRO 6000, FlowShard is up to 6.6x faster than the better of CAGRA and Jasper at 0.98 recall, and 2.7x faster in geometric mean for both k = 10 and k = 100 over the datasets on which FlowShard and a baseline both reach this recall. The A100 repeats the high-recall gain with a 2.5x geometric mean for k = 100.",
+    "code_links": [
+      "https://github.com/KejingLu-810/flowshard"
+    ],
+    "comment": "Accepted by HPCA 2027. Our code is available at https://github.com/KejingLu-810/flowshard"
+  },
+  {
+    "title": "Helios: A Fast, Fresh, and Fault-Tolerant MySQL-Compatible HTAP System",
+    "authors": "Masahide Fukuyama, Yusuke Miyazaki, Sho Nakazono, Hideyuki Kawashima",
+    "published": "2026-12-16",
+    "arxiv_id": "2612.25710v1",
+    "url": "http://arxiv.org/abs/2612.25710v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.25710v1",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "A hybrid transactional/analytical processing (HTAP) system should scale both transactions and analytics, keep both strictly serializable, make committed updates visible to subsequent analytics, and remain compatible with a widely used DBMS. Single-node systems bound capacity to one server, whereas primary-replica and partitioned systems give up strong consistency, data freshness, or DBMS compatibility. We present Helios, which places unmodified MySQL query nodes over one shared storage server that validates transactions at commit time via epoch-based optimistic concurrency control and resolves statement-level read plans in one RPC to avoid per-row round trips. Analytical queries run on DuckDB over one PAX layout either in place on storage or on analytical query nodes' incrementally updated PAX copies, reading a fresh, consistent view of the data via on-demand epoch images under strict serializability. Eight query nodes reach 158,317 txn/s TPC-C goodput, 5.83x one node, and on TPC-H SF 10 Helios is 2.9x faster than TiDB with TiFlash on an identical single machine. Attendees scale query nodes, toggle read plans, move DuckDB under a freshness probe, and kill the Raft leader. The code is available at https://github.com/Noxy3301/helios.",
+    "code_links": [
+      "https://github.com/Noxy3301/helios"
+    ],
+    "comment": null
+  },
+  {
+    "title": "Undecidability of bag query containment and unconditional linear information inequalities",
+    "authors": "Ruiyang Chen",
+    "published": "2026-12-15",
+    "arxiv_id": "2612.24918v1",
+    "url": "http://arxiv.org/abs/2612.24918v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.24918v1",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "We prove that containment of Boolean conjunctive queries is co-r.e.-complete under both bag and bag-set semantics, answering a question of Chaudhuri and Vardi from 1993. The same reduction works for connected, $α$-acyclic queries over a fixed finite schema.\n  The central step proves co-r.e.-completeness of validity for a single unconditional linear information inequality, even with a fixed number of random variables. A finite list of entropy terms describes a two-stack machine. Along a run, a conditional-entropy potential doubles at each step up to a linearly growing error. Discounting these errors proves validity for nonhalting computations. Halting gives a finite binary linear counterexample.\n  We obtain undecidability for linear rank inequalities over every field, for comparing the homomorphism densities of two connected simple graphs and for improving a supplied index code. We also give four fixed graphs whose density profile has nonsemialgebraic tropicalization. The central entropy and query reductions have public Lean 4 proofs.",
+    "code_links": [
+      "https://github.com/Crykkkk/math"
+    ],
+    "comment": "28 pages, 2 figures. Lean 4 supplement at https://github.com/Crykkkk/math/tree/25001f349f38cb4b64595cb94d5c9ff9caf2d773/supplements/entropy"
+  },
+  {
+    "title": "CoSearch: Cooperative Estimation across Memory and SSD for Graph-Based Vector Search",
+    "authors": "Kejing Lu, Zhenpeng Pan, Yoshiharu Ishikawa, Chuan Xiao, Ye Yuan, Jianbin Qin",
+    "published": "2026-12-15",
+    "arxiv_id": "2612.24657v1",
+    "url": "http://arxiv.org/abs/2612.24657v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.24657v1",
+    "category": "databases",
+    "primary_category": "cs.DB",
+    "abstract": "SSD-based graph search uses compact in-memory codes to select vector records for retrieval, but longer codes improve routing at the cost of collection-wide memory. We present CoSearch, which combines estimates from point codes in memory and edge codes stored with parent SSD records. CoSearch builds on CoEst, a unified unbiased inner-product estimator with variance and probability bounds that guide codebook design and fusion. As edge information arrives from multiple parents, CoSearch incrementally refines candidate priorities before issuing SSD reads. Independently adjustable point and edge budgets let SSD information compensate for short or absent point codes. With no point codes, CoSearch achieves about twice the geometric-mean QPS of PipeANN at 95% recall for top-100 search while using 60-88% less peak search memory. At matched standard point-code budgets, it performs 15-74% fewer random I/Os than PipeANN.",
+    "code_links": [
+      "https://github.com/KejingLu-810/CoSearch"
+    ],
+    "comment": "Our code is available at https://github.com/KejingLu-810/CoSearch"
+  },
+  {
+    "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+    "authors": "Enhao Huang, Kaichun Hu, Yiming Li, Mengze Hong, Di Jiang, Wangze Ni, Zhan Qin, Kui Ren",
+    "published": "2026-12-15",
+    "arxiv_id": "2612.24625v1",
+    "url": "http://arxiv.org/abs/2612.24625v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.24625v1",
+    "category": "databases",
+    "primary_category": "cs.AI",
+    "abstract": "Long-term memory has emerged as a critical component of LLM agents that work with users and with each other over weeks of interaction. However, existing agent memories rely on an implicit assumption that every conflict among remembered facts has a single winner: they let the model pick one version, overwrite older entries with newer ones, or resolve conflicts at read time into one value. We show that this assumption breaks whenever the evidence only partially orders the versions (a fact recorded late, an unverified report, an undated statement) or when a fact depends on another that has since changed; the memory then returns a confident but unsupported answer. To address this issue, we propose CertMem, a memory that answers with certain answers, a notion from the theory of inconsistent databases. Specifically, CertMem stores what an LLM extracts from each session as versions under key constraints, dependency rules and deletions, orders them by a partial priority derived from source and valid time, and returns a value only if it holds in every preferred repair of the memory; otherwise it reports that the answer is not determined and why. Certain answers over this memory are sound, independent of the order in which facts are written, and computable in polynomial time for rooted path queries. Extensive experiments on three benchmarks, two agent harnesses and three LLM backbones show that CertMem cuts wrong answers by a wide margin under dependency changes, deletions and partially ordered evidence, matches the strongest baselines on standard conflicts, and reads several times fewer tokens per question than full-context reading. Code and data are available at https://github.com/EonHao/CertMem.",
+    "code_links": [
+      "https://github.com/EonHao/CertMem"
+    ],
+    "comment": null
+  }
+]
